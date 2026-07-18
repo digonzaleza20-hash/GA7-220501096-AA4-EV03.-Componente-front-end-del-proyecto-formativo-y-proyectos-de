@@ -1,16 +1,8 @@
-// Tabla de usuarios con botones de editar y eliminar
+// Tabla de usuarios que muestra los datos de la base de datos
+// Columnas: nombre, apellidos, email, número identificación, rol, acciones
 
 export default function UserTable({ users = [], onEdit, onDelete }) {
-  const headers = ["Nombre", "Email", "Contraseña", "Rol", "Acciones"];
-
-  const roleBadgeStyle = (role) => {
-    const colors = {
-      "Administrador": { bg:"#ede9fe", color:"#5b21b6" },
-      "Operador":      { bg:"#dbeafe", color:"#1e40af" },
-      "Viewer":        { bg:"#f1f5f9", color:"#475569" },
-    };
-    return colors[role] || { bg:"#f1f5f9", color:"#475569" };
-  };
+  const headers = ["Nombre", "Apellidos", "Email", "N° Identificación", "Acciones"];
 
   return (
     <div style={{ overflowX:"auto" }}>
@@ -22,29 +14,25 @@ export default function UserTable({ users = [], onEdit, onDelete }) {
         </thead>
         <tbody>
           {users.length === 0
-            ? <tr><td colSpan={5} style={{ padding:"24px", textAlign:"center", color:"#94a3b8" }}>No hay usuarios registrados</td></tr>
-            : users.map(u => {
-              const badge = roleBadgeStyle(u.role);
-              return (
-                <tr key={u.id} style={{ borderBottom:"1px solid #e2e8f0" }}>
-                  <td style={tdStyle}>{u.name}</td>
-                  <td style={tdStyle}>{u.email}</td>
-                  {/* Contraseña enmascarada por seguridad */}
-                  <td style={tdStyle}>
-                    <span style={{ letterSpacing:"3px", color:"#94a3b8" }}>••••••••</span>
-                  </td>
-                  <td style={tdStyle}>
-                    <span style={{ background:badge.bg, color:badge.color, padding:"3px 12px", borderRadius:"20px", fontSize:"13px", fontWeight:600 }}>
-                      {u.role}
-                    </span>
-                  </td>
-                  <td style={{ ...tdStyle, display:"flex", gap:"8px" }}>
-                    <button style={editBtnStyle}   onClick={() => onEdit(u)}>✏️ Editar</button>
-                    <button style={deleteBtnStyle} onClick={() => onDelete(u)}>🗑️ Eliminar</button>
-                  </td>
-                </tr>
-              );
-            })
+            ? (
+              <tr>
+                <td colSpan={5} style={{ padding:"24px", textAlign:"center", color:"#94a3b8" }}>
+                  No hay usuarios registrados
+                </td>
+              </tr>
+            )
+            : users.map(u => (
+              <tr key={u.id} style={{ borderBottom:"1px solid #e2e8f0" }}>
+                <td style={tdStyle}>{u.nombre}</td>
+                <td style={tdStyle}>{u.apellidos}</td>
+                <td style={tdStyle}>{u.correo_electronico}</td>
+                <td style={tdStyle}>{u.numero_identificacion}</td>
+                <td style={{ ...tdStyle, display:"flex", gap:"8px" }}>
+                  <button style={editBtnStyle}   onClick={() => onEdit(u)}>✏️ Editar</button>
+                  <button style={deleteBtnStyle} onClick={() => onDelete(u)}>🗑️ Eliminar</button>
+                </td>
+              </tr>
+            ))
           }
         </tbody>
       </table>

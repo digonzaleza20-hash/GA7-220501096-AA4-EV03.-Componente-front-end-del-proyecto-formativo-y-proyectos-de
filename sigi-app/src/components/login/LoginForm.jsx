@@ -46,7 +46,7 @@ export default function LoginForm({ onLogin, authStatus, userName, isLoading }) 
           <div>
             <strong>Error en la autenticación</strong>
             <p style={{ margin: "2px 0 0", fontSize: "13px" }}>
-              El email o la contraseña son incorrectos. Intenta de nuevo.
+              El email o la contraseña no coinciden con ningún usuario registrado.
             </p>
           </div>
         </div>

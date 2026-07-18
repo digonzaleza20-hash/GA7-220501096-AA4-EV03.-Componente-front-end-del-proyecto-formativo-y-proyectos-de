@@ -1,0 +1,10 @@
+# Dependencias
+sigi-app/node_modules/
+sigi-api/node_modules/
+
+# Variables de entorno
+sigi-api/.env
+sigi-app/.env
+
+# Carpeta de build
+sigi-app/dist/
