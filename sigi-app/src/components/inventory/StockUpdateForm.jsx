@@ -1,61 +1,56 @@
-// Formulario para ajustar la cantidad de un producto existente
-// Requiere seleccionar el producto, la nueva cantidad y el motivo del ajuste
+// Formulario de actualización de stock conectado a la BD
+// productos viene de InventoryPage cargado desde la API
 
 import { useState } from "react";
-import InputField from "../shared/InputField";
 import Button from "../shared/Button";
 
-export default function StockUpdateForm({ onSubmit }) {
-  const [form, setForm] = useState({ productId: "", newQuantity: "", reason: "" });
+export default function StockUpdateForm({ productos = [], onSubmit }) {
+  const [form, setForm] = useState({ producto_id: "", nueva_cantidad: "", motivo: "" });
 
   const handle = (field) => (e) => setForm(prev => ({ ...prev, [field]: e.target.value }));
 
   const handleSubmit = () => {
-    // Valida que los tres campos obligatorios estén llenos antes de enviar
-    if (form.productId && form.newQuantity && form.reason) onSubmit(form);
+    if (!form.producto_id || form.nueva_cantidad === "") {
+      alert("Selecciona un producto e ingresa la nueva cantidad.");
+      return;
+    }
+    onSubmit({ ...form, nueva_cantidad: parseInt(form.nueva_cantidad) });
   };
 
   return (
     <div>
-      <h2 style={{ marginBottom: "24px" }}>Actualizar Stock</h2>
+      <h2 style={{ marginBottom:"24px" }}>Actualizar Stock</h2>
 
-      {/* Select con productos disponibles — en producción vendría de una API */}
-      <label style={labelStyle}>Producto</label>
-      <select value={form.productId} onChange={handle("productId")} style={selectStyle}>
+      {/* Productos cargados desde la base de datos */}
+      <label style={labelStyle}>Producto *</label>
+      <select value={form.producto_id} onChange={handle("producto_id")} style={inputStyle}>
         <option value="">Selecciona un producto</option>
-        <option value="1">Silla ergonómica</option>
-        <option value="2">Monitor 24''</option>
-        <option value="3">Teclado USB</option>
+        {productos.map(p => (
+          <option key={p.id} value={p.id}>
+            {p.nombre} — Stock actual: {p.cantidad} ({p.ubicacion})
+          </option>
+        ))}
       </select>
 
-      <InputField
-        label="Nueva cantidad"
-        type="number"
-        value={form.newQuantity}
-        onChange={handle("newQuantity")}
-        placeholder="Ej: 25"
-      />
+      <label style={labelStyle}>Nueva cantidad *</label>
+      <input type="number" value={form.nueva_cantidad} onChange={handle("nueva_cantidad")}
+        placeholder="Ej: 25" style={inputStyle} />
 
-      {/* Motivo del ajuste: importante para el historial de movimientos */}
       <label style={labelStyle}>Motivo del ajuste</label>
-      <select value={form.reason} onChange={handle("reason")} style={selectStyle}>
+      <select value={form.motivo} onChange={handle("motivo")} style={inputStyle}>
         <option value="">Selecciona un motivo</option>
-        <option value="conteo">Conteo físico</option>
-        <option value="devolucion">Devolución</option>
-        <option value="dano">Daño o pérdida</option>
-        <option value="compra">Nueva compra</option>
+        <option value="Conteo físico">Conteo físico</option>
+        <option value="Devolución">Devolución</option>
+        <option value="Daño o pérdida">Daño o pérdida</option>
+        <option value="Nueva compra">Nueva compra</option>
       </select>
 
-      <div style={{ marginTop: "24px" }}>
+      <div style={{ marginTop:"16px" }}>
         <Button label="Guardar Ajuste" onClick={handleSubmit} />
       </div>
     </div>
   );
 }
 
-const labelStyle  = { display: "block", fontSize: "14px", color: "#475569", marginBottom: "6px" };
-const selectStyle = {
-  width: "100%", padding: "14px 16px", border: "1px solid #cbd5e1",
-  borderRadius: "10px", fontSize: "16px", background: "white",
-  marginBottom: "20px", cursor: "pointer"
-};
+const labelStyle = { display:"block", fontSize:"14px", color:"#475569", marginBottom:"6px", marginTop:"16px" };
+const inputStyle = { width:"100%", padding:"14px 16px", border:"1px solid #cbd5e1", borderRadius:"10px", fontSize:"16px", background:"white", boxSizing:"border-box", marginBottom:"4px" };
